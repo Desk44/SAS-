@@ -1,0 +1,449 @@
+import weasyprint
+from weasyprint import HTML
+
+html_content = """<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Rangkuman Pendidikan Pancasila Kelas X SMK</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 15mm 14mm;
+    background-color: #ffffff;
+    @bottom-right {
+      content: "Halaman " counter(page) " dari " counter(pages);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "Rangkuman Materi Pendidikan Pancasila • Kelas X SMK";
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #1e293b;
+    background-color: #ffffff;
+  }
+
+  .header-banner {
+    background-color: #881337;
+    color: #ffffff;
+    margin: -15mm -14mm 18px -14mm;
+    padding: 22px 14mm 20px 14mm;
+    border-bottom: 4px solid #d97706;
+  }
+
+  .header-tag {
+    display: inline-block;
+    background-color: #be123c;
+    color: #ffe4e6;
+    font-size: 8pt;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    margin: 0 0 4px 0;
+    font-size: 19pt;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+  }
+
+  .header-subtitle {
+    margin: 0;
+    font-size: 10pt;
+    color: #fecdd3;
+  }
+
+  h2 {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #881337;
+    border-left: 4px solid #881337;
+    padding-left: 10px;
+    margin: 18px 0 8px 0;
+    page-break-after: avoid;
+    background-color: #fff1f2;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 10px 0 4px 0;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 8px 0;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 0 0 10px 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  li strong {
+    color: #0f172a;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9.2pt;
+  }
+
+  th {
+    background-color: #881337;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 7px 9px;
+    border: 1px solid #881337;
+  }
+
+  td {
+    padding: 6px 9px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  tr {
+    page-break-inside: avoid;
+  }
+
+  .callout-box {
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    padding: 8px 12px;
+    margin: 10px 0;
+    border-radius: 3px;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    color: #b45309;
+    margin-bottom: 3px;
+  }
+
+  .two-col-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+  }
+
+  .two-col-table td {
+    width: 50%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 8px 10px;
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: #e2e8f0;
+    color: #334155;
+    font-weight: 600;
+    font-size: 8.5pt;
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-banner">
+  <div class="header-tag">Kisi-Kisi Ujian • Kelas X SMK</div>
+  <h1>Rangkuman Materi Pendidikan Pancasila</h1>
+  <p class="header-subtitle">Panduan belajar ringkas, padat, dan sistematis mencakup sejarah perumusan Pancasila, UUD NRI Tahun 1945, NKRI, Norma, hingga Gotong Royong.</p>
+</div>
+
+<h2>1. Sejarah Singkat Perjuangan Kemerdekaan Indonesia</h2>
+<p>Perjuangan bangsa Indonesia menuju kemerdekaan terbagi menjadi dua fase utama dengan strategi yang berbeda:</p>
+<ul>
+  <li><strong>Perjuangan Sebelum Tahun 1908 (Bersifat Kedaerahan):</strong> Dipimpin oleh raja, sultan, atau tokoh agama setempat (seperti Pangeran Diponegoro, Imam Bonjol, Pattimura, Cut Nyak Dien). Perlawanan masih mengandalkan kekuatan fisik/senjata dan mudah dipecah belah oleh politik adu domba (<em>devide et impera</em>) Belanda.</li>
+  <li><strong>Perjuangan Setelah Tahun 1908 (Kebangkitan Nasional):</strong> Ditandai dengan berdirinya <strong>Budi Utomo (20 Mei 1908)</strong> oleh dr. Soetomo. Strategi berubah menggunakan jalur organisasi modern, pendidikan, dan persatuan nasional.</li>
+  <li><strong>Sumpah Pemuda (28 Oktober 1928):</strong> Momentum puncak persatuan pemuda melalui Kongres Pemuda II yang melahirkan ikrar <em>Satu Nusa, Satu Bangsa, dan Satu Bahasa: Indonesia</em>.</li>
+  <li><strong>Masa Pendudukan Jepang (1942–1945):</strong> Jepang menjanjikan kemerdekaan kepada Indonesia untuk menarik simpati rakyat dalam Perang Asia Timur Raya, yang berujung pada pembentukan BPUPKI dan PPKI. Kekalahan Jepang atas Sekutu (pengeboman Hiroshima &amp; Nagasaki) dimanfaatkan golongan muda dan tua untuk memproklamasikan kemerdekaan pada <strong>17 Agustus 1945</strong>.</li>
+</ul>
+
+<h2>2. BPUPKI dan PPKI</h2>
+<p>Dua badan penting yang berperan langsung dalam mempersiapkan dasar negara, konstitusi, dan kemerdekaan Indonesia:</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Aspek</th>
+      <th style="width: 39%;">BPUPKI (Dokuritsu Junbi Cosakai)</th>
+      <th style="width: 39%;">PPKI (Dokuritsu Junbi Inkai)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Tanggal Dibentuk</strong></td>
+      <td>1 Maret 1945 (diresmikan 29 April 1945)</td>
+      <td>7 Agustus 1945 (setelah BPUPKI dibubarkan)</td>
+    </tr>
+    <tr>
+      <td><strong>Pimpinan</strong></td>
+      <td>Ketua: dr. K.R.T. Radjiman Wedyodiningrat<br>Wakil: Ichibangase Yosio &amp; R.P. Soeroso</td>
+      <td>Ketua: Ir. Soekarno<br>Wakil: Drs. Moh. Hatta</td>
+    </tr>
+    <tr>
+      <td><strong>Jumlah Anggota</strong></td>
+      <td>62 tokoh Indonesia + 7 anggota istimewa Jepang</td>
+      <td>21 anggota awal (ditambah 6 anggota tanpa izin Jepang)</td>
+    </tr>
+    <tr>
+      <td><strong>Tugas Utama</strong></td>
+      <td>Menyelidiki dan merumuskan hal-hal penting terkait tata pemerintahan dan dasar negara Indonesia merdeka.</td>
+      <td>Mempersiapkan pemindahan kekuasaan dan kelengkapan negara setelah kemerdekaan diproklamasikan.</td>
+    </tr>
+    <tr>
+      <td><strong>Sidang &amp; Hasil Utama</strong></td>
+      <td>
+        • <strong>Sidang I (29 Mei–1 Juni 1945):</strong> Merumuskan dasar negara.<br>
+        • <strong>Sidang II (10–17 Juli 1945):</strong> Membahas rancangan UUD, bentuk negara (Republik), dan wilayah negara.
+      </td>
+      <td>
+        • <strong>Sidang 18 Agustus 1945:</strong> Mengesahkan UUD 1945, memilih Presiden &amp; Wapres (Soekarno-Hatta), membentuk KNIP.<br>
+        • <strong>Sidang 19 Agustus 1945:</strong> Membentuk 12 kementerian &amp; membagi 8 provinsi.<br>
+        • <strong>Sidang 22 Agustus 1945:</strong> Membentuk KNI, PNI, dan BKR.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Perumusan Dasar Negara Menurut Para Tokoh Pendiri Bangsa</h2>
+<p>Pada Sidang Pertama BPUPKI (29 Mei – 1 Juni 1945), tiga tokoh utama menyampaikan usulan rumusan dasar negara secara berurutan:</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Tokoh &amp; Tanggal</th>
+      <th style="width: 76%;">Rumusan Dasar Negara yang Diusulkan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mr. Muhammad Yamin</strong><br><span class="badge">29 Mei 1945</span></td>
+      <td>
+        <strong>Secara Lisan:</strong> (1) Peri Kebangsaan, (2) Peri Kemanusiaan, (3) Peri Ketuhanan, (4) Peri Kerakyatan, (5) Kesejahteraan Rakyat.<br>
+        <strong>Secara Tertulis:</strong> (1) Ketuhanan Yang Maha Esa, (2) Kebangsaan persatuan Indonesia, (3) Rasa kemanusiaan yang adil dan beradab, (4) Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan, (5) Keadilan sosial bagi seluruh rakyat Indonesia.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Prof. Dr. Mr. Soepomo</strong><br><span class="badge">31 Mei 1945</span></td>
+      <td>
+        Mengusulkan konsep negara integralistik dengan 5 asas: (1) Persatuan, (2) Kekeluargaan, (3) Keseimbangan lahir dan batin, (4) Musyawarah, (5) Keadilan rakyat.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Ir. Soekarno</strong><br><span class="badge">1 Juni 1945</span></td>
+      <td>
+        Menamai rumusan tersebut <strong>Pancasila</strong>: (1) Kebangsaan Indonesia, (2) Internasionalisme atau peri kemanusiaan, (3) Mufakat atau demokrasi, (4) Kesejahteraan sosial, (5) Ketuhanan yang berkebudayaan. <em>(Tanggal 1 Juni diperingati sebagai Hari Lahir Pancasila)</em>.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Panitia Sembilan &amp; Piagam Jakarta</h2>
+<p>Setelah Sidang Pertama BPUPKI berakhir, dibentuk panitia kecil beranggotakan 9 orang untuk menyelaraskan usulan golongan nasionalis dan golongan Islam. Pada <strong>22 Juni 1945</strong>, Panitia Sembilan menghasilkan rumusan dasar negara yang dikenal sebagai <strong>Piagam Jakarta (Jakarta Charter)</strong>.</p>
+<ul>
+  <li><strong>Susunan Anggota Panitia Sembilan:</strong> Ir. Soekarno (Ketua), Drs. Moh. Hatta (Wakil Ketua), Mr. A.A. Maramis, Abikoesno Tjokrosoejoso, Abdul Kahar Muzakir, H. Agus Salim, Mr. Achmad Soebardjo, K.H. Wachid Hasyim, dan Mr. Muhammad Yamin.</li>
+  <li><strong>Perubahan Sila Pertama (18 Agustus 1945):</strong> Sebelum pengesahan UUD 1945 oleh PPKI, kalimat pada sila pertama Piagam Jakarta yang berbunyi <em>"Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya"</em> diubah atas usul Moh. Hatta (setelah berdiskusi dengan tokoh Islam seperti Ki Bagus Hadikusumo dan wakil dari Indonesia Timur) menjadi <strong>"Ketuhanan Yang Maha Esa"</strong> demi menjaga persatuan bangsa.</li>
+</ul>
+
+<h2>5. Pancasila Sebagai Dasar Negara &amp; Nilai-Nilainya</h2>
+<p><strong>Kedudukan Pancasila sebagai Dasar Negara</strong> tercantum secara sah dalam Pembukaan UUD NRI Tahun 1945 alinea keempat. Artinya, Pancasila menjadi sumber dari segala sumber hukum negara dan landasan utama dalam penyelenggaraan pemerintahan serta kehidupan berbangsa dan bernegara.</p>
+<ul>
+  <li><strong>Nilai Dasar:</strong> Nilai yang bersifat tetap, universal, dan tidak berubah (Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, Keadilan).</li>
+  <li><strong>Nilai Instrumental:</strong> Penjabaran nilai dasar ke dalam peraturan perundang-undangan (UUD 1945, TAP MPR, Undang-Undang, Peraturan Pemerintah).</li>
+  <li><strong>Nilai Praksis:</strong> Realisasi nyata nilai-nilai Pancasila dalam sikap dan perilaku sehari-hari di masyarakat.</li>
+</ul>
+
+<h2>6. Pengamalan Sila-Sila Pancasila dalam Kehidupan Sehari-Hari</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 28%;">Sila Pancasila</th>
+      <th style="width: 72%;">Contoh Pengamalan Nyata (Sekolah, Masyarakat, &amp; Dunia Kerja SMK)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Sila 1: Ketuhanan Yang Maha Esa</strong></td>
+      <td>Menjalankan ibadah sesuai agama masing-masing, menghormati teman yang berbeda keyakinan, tidak memaksakan agama kepada orang lain, menjaga kerukunan antarumat beragama.</td>
+    </tr>
+    <tr>
+      <td><strong>Sila 2: Kemanusiaan yang Adil dan Beradab</strong></td>
+      <td>Menghargai hak asasi manusia, menjenguk teman yang sakit, bersikap sopan santun, menolak perundungan (<em>bullying</em>), membantu korban bencana alam tanpa membeda-bedakan latar belakang.</td>
+    </tr>
+    <tr>
+      <td><strong>Sila 3: Persatuan Indonesia</strong></td>
+      <td>Cinta tanah air, bangga menggunakan produk lokal/UMKM dalam negeri, menjaga nama baik sekolah dan bangsa, mengutamakan kepentingan umum di atas kepentingan pribadi/golongan.</td>
+    </tr>
+    <tr>
+      <td><strong>Sila 4: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan</strong></td>
+      <td>Menyelesaikan masalah kelas atau organisasi (OSIS) melalui musyawarah mufakat, menerima hasil keputusan rapat dengan lapang dada, tidak memaksakan kehendak saat berdiskusi.</td>
+    </tr>
+    <tr>
+      <td><strong>Sila 5: Keadilan Sosial bagi Seluruh Rakyat Indonesia</strong></td>
+      <td>Bersikap adil terhadap sesama, menghargai hasil karya orang lain, rajin menabung dan hidup hemat (tidak bergaya hidup mewah/konsumtif), bekerja keras dan disiplin saat praktik kerja lapangan (PKL).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>7. Bentuk Negara Kesatuan Republik Indonesia (NKRI)</h2>
+<p>Berdasarkan <strong>Pasal 1 Ayat (1) UUD NRI Tahun 1945</strong>: <em>"Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik."</em></p>
+<ul>
+  <li><strong>Bentuk Negara — Kesatuan:</strong> Hanya ada satu pemerintahan pusat yang memegang kedaulatan tertinggi ke dalam dan ke luar. Penyelenggaraan daerah dilaksanakan dengan asas <strong>desentralisasi (otonomi daerah)</strong> untuk memajukan daerah tanpa memisahkan diri dari NKRI.</li>
+  <li><strong>Bentuk Pemerintahan — Republik:</strong> Kepala negara (Presiden) dipilih oleh rakyat melalui pemilihan umum untuk masa jabatan tertentu (bukan diwariskan secara turun-temurun seperti monarki/kerajaan).</li>
+  <li><strong>Sistem Pemerintahan — Presidensial:</strong> Presiden berkedudukan sebagai kepala negara sekaligus kepala pemerintahan dan dibantu oleh menteri-menteri yang bertanggung jawab langsung kepada Presiden.</li>
+</ul>
+
+<h2>8. Konstitusi dan Pasal-Pasal Penting dalam UUD NRI Tahun 1945</h2>
+<p><strong>Konstitusi</strong> adalah hukum dasar tertulis maupun tidak tertulis yang menjadi pegangan penyelenggaraan negara. Konstitusi tertulis Indonesia adalah <strong>UUD NRI Tahun 1945</strong> yang disahkan pada 18 Agustus 1945 dan telah mengalami <strong>4 kali amandemen</strong> (1999, 2000, 2001, dan 2002).</p>
+
+<div class="callout-box">
+  <div class="callout-title">Catatan Penting Amandemen UUD 1945:</div>
+  Pembukaan UUD NRI Tahun 1945 <strong>tidak boleh diubah</strong> karena memuat dasar negara Pancasila dan tujuan kemerdekaan Indonesia. Mengubah Pembukaan berarti membubarkan negara hasil Proklamasi 17 Agustus 1945.
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Pasal UUD 1945</th>
+      <th style="width: 76%;">Isi Pokok yang Sering Keluar dalam Ujian</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Pasal 1 Ayat (1)–(3)</strong></td>
+      <td>(1) Indonesia negara kesatuan berbentuk republik; (2) Kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD; (3) Negara Indonesia adalah negara hukum.</td>
+    </tr>
+    <tr>
+      <td><strong>Pasal 26 Ayat (1)–(2)</strong></td>
+      <td>Warga negara adalah orang-orang bangsa Indonesia asli dan orang-orang bangsa lain yang disahkan dengan undang-undang sebagai warga negara.</td>
+    </tr>
+    <tr>
+      <td><strong>Pasal 27 Ayat (1)–(3)</strong></td>
+      <td>(1) Persamaan kedudukan di dalam hukum dan pemerintahan; (2) Hak atas pekerjaan dan penghidupan yang layak; (3) Hak dan kewajiban ikut serta dalam upaya pembelaan negara.</td>
+    </tr>
+    <tr>
+      <td><strong>Pasal 28A – 28J</strong></td>
+      <td>Jaminan perlindungan Hak Asasi Manusia (HAM): hak hidup, berkeluarga, mengembangkan diri, kebebasan beragama, berpendapat, serta kewajiban menghormati HAM orang lain (Pasal 28J).</td>
+    </tr>
+    <tr>
+      <td><strong>Pasal 29 Ayat (1)–(2)</strong></td>
+      <td>(1) Negara berdasar atas Ketuhanan Yang Maha Esa; (2) Negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan beribadat menurut agama dan kepercayaannya.</td>
+    </tr>
+    <tr>
+      <td><strong>Pasal 30 Ayat (1)–(2)</strong></td>
+      <td>Hak dan kewajiban warga negara dalam usaha pertahanan dan keamanan negara melalui sistem pertahanan dan keamanan rakyat semesta (Sishankamrata) dengan TNI &amp; Polri sebagai kekuatan utama.</td>
+    </tr>
+    <tr>
+      <td><strong>Pasal 31 Ayat (1)–(5)</strong></td>
+      <td>Hak warga negara mendapat pendidikan, kewajiban mengikuti pendidikan dasar yang dibiayai pemerintah, serta anggaran pendidikan minimal 20% dari APBN dan APBD.</td>
+    </tr>
+    <tr>
+      <td><strong>Pasal 33 Ayat (1)–(4)</strong></td>
+      <td>Perekonomian disusun sebagai usaha bersama berdasar asas kekeluargaan; cabang produksi penting serta bumi, air, dan kekayaan alam dikuasai negara untuk kemakmuran rakyat.</td>
+    </tr>
+    <tr>
+      <td><strong>Pasal 34 Ayat (1)–(4)</strong></td>
+      <td>Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara; negara mengembangkan sistem jaminan sosial dan fasilitas pelayanan kesehatan yang layak.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>9. Norma dalam Kehidupan Bermasyarakat</h2>
+<p><strong>Norma</strong> adalah aturan, kaidah, atau patokan perilaku yang mengatur tata tertib kehidupan manusia dalam masyarakat agar tercipta ketertiban dan keadilan.</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 20%;">Jenis Norma</th>
+      <th style="width: 25%;">Sumber</th>
+      <th style="width: 28%;">Sanksi Pelanggaran</th>
+      <th style="width: 27%;">Contoh Penerapan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Norma Agama</strong></td>
+      <td>Wahyu Tuhan Yang Maha Esa (Kitab Suci)</td>
+      <td>Dosa / balasan di akhirat kelak</td>
+      <td>Melaksanakan ibadah, jujur, tidak mencuri atau menyakiti sesama.</td>
+    </tr>
+    <tr>
+      <td><strong>Norma Kesusilaan</strong></td>
+      <td>Hati nurani manusia</td>
+      <td>Rasa bersalah, menyesal, malu pada diri sendiri</td>
+      <td>Tidak menyontek saat ujian, meminta maaf jika berbuat salah.</td>
+    </tr>
+    <tr>
+      <td><strong>Norma Kesopanan</strong></td>
+      <td>Pergaulan &amp; adat kebiasaan masyarakat</td>
+      <td>Cemoohan, teguran, dikucilkan masyarakat</td>
+      <td>Mengucapkan permisi/salam, menghormati guru dan orang yang lebih tua.</td>
+    </tr>
+    <tr>
+      <td><strong>Norma Hukum</strong></td>
+      <td>Lembaga negara yang berwenang (Undang-Undang)</td>
+      <td>Tegas, memaksa, dan nyata (penjara, denda, pencabutan hak)</td>
+      <td>Mematuhi rambu lalu lintas, memakai helm standar SNI, membayar pajak.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>10. Gotong Royong</h2>
+<p><strong>Gotong royong</strong> merupakan ciri khas kepribadian bangsa Indonesia dan perwujudan nyata dari Sila Ketiga (Persatuan Indonesia) serta Sila Kelima (Keadilan Sosial) Pancasila.</p>
+<ul>
+  <li><strong>Pengertian:</strong> Kegiatan bekerja bersama-sama secara sukarela untuk mencapai tujuan bersama tanpa mengharapkan imbalan materi, dilandasi semangat kekeluargaan dan tolong-menolong.</li>
+  <li><strong>Nilai-Nilai dalam Gotong Royong:</strong> Kebersamaan, persatuan, rela berkorban, tolong-menolong, dan sosialisasi.</li>
+  <li><strong>Bentuk Gotong Royong di Lingkungan Sekolah &amp; Masyarakat:</strong> Piket kebersihan kelas, kerja bakti membersihkan lingkungan sekolah/kampung, membangun fasilitas umum, membantu tetangga yang menggelar hajatan atau tertimpa musibah, serta kerja tim dalam proyek praktik kejuruan SMK.</li>
+  <li><strong>Manfaat Gotong Royong:</strong> Pekerjaan berat terasa ringan dan cepat selesai, mempererat tali persaudaraan, menumbuhkan rasa empati, serta mencegah perpecahan dan sikap individualistis.</li>
+</ul>
+
+</body>
+</html>
+"""
+
+with open("rangkuman_pancasila_x_smk.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+HTML(filename="rangkuman_pancasila_x_smk.html").write_pdf("Rangkuman_Pendidikan_Pancasila_Kelas_X_SMK.pdf")
+print("PDF berhasil dibuat!")
+
